@@ -4,7 +4,7 @@ The site has two parts:
 
 | Part | Folder | Hosting | Purpose |
 | --- | --- | --- | --- |
-| Website | `client/` | Cloudflare Workers (`client/wrangler.jsonc`, `client/public/_headers`). Root directory `client`, build command `npm run build`, deploy command `npx wrangler deploy`. Netlify and Vercel configs are still in `client/` | React + Vite single-page app |
+| Website | `client/` | Cloudflare Workers (`wrangler.jsonc`, `client/public/_headers`). Deploy command `npx wrangler deploy`; the config runs the build itself. Netlify and Vercel configs are still in `client/` | React + Vite single-page app |
 | API | `server/` | Any Node host (wherever it runs today) | Contact enquiries, Insights CMS, admin login |
 
 The website works without the API — Insights falls back to clearly labelled
