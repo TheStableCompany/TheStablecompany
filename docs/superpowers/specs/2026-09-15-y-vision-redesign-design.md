@@ -2,7 +2,7 @@
 
 ## Context
 
-Pitches Creative's current site (React 19 + Vite + Tailwind 4, `client/`) is a
+The Stable Company Limited's current site (React 19 + Vite + Tailwind 4, `client/`) is a
 dark, single-tone marketing site. The goal is a full visual reskin of the
 **Home page** inspired by [y-vision.co.kr](https://y-vision.co.kr/), a Korean
 marketing agency site with a bold, high-contrast, black-and-white design

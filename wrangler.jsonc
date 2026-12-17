@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "thestablecompany",
+  "compatibility_date": "2026-12-01",
+  // Builds client/ on every deploy, so no dashboard build command is needed.
+  "build": {
+    "command": "cd \"$(git rev-parse --show-toplevel)/client\" && npm ci && npm run build"
+  },
+  "assets": {
+    "directory": "./client/dist",
+    // Single-page app: let React Router handle every path.
+    "not_found_handling": "single-page-application"
+  }
+}

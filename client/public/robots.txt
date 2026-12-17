@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://pitchescreative.netlify.app/sitemap.xml
+Sitemap: https://thestablecompany.thescltd.workers.dev/sitemap.xml

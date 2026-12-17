@@ -4,7 +4,7 @@ The site has two parts:
 
 | Part | Folder | Hosting | Purpose |
 | --- | --- | --- | --- |
-| Website | `client/` | Netlify (`client/netlify.toml`); Vercel also builds previews (`client/vercel.json`, applies when the Vercel project's root directory is `client`) | React + Vite single-page app |
+| Website | `client/` | Cloudflare Workers (`wrangler.jsonc`, `client/public/_headers`). Deploy command `npx wrangler deploy`; the config runs the build itself. Netlify and Vercel configs are still in `client/` | React + Vite single-page app |
 | API | `server/` | Any Node host (wherever it runs today) | Contact enquiries, Insights CMS, admin login |
 
 The website works without the API — Insights falls back to clearly labelled
@@ -15,7 +15,7 @@ deployed and connected.
 
 ## 1. Connect the website to the API (required for the contact form)
 
-Set this in **Netlify → Site configuration → Environment variables**, then
+Set this in the Cloudflare Worker's **Settings → Build → Variables**, then
 redeploy (Vite bakes it in at build time):
 
 | Variable | Example | Notes |
@@ -63,10 +63,9 @@ Server environment variables (names from `server/src`):
 
 ## 4. Domain
 
-The site currently assumes `https://pitchescreative.netlify.app` (the `pitchescreative`
-Netlify project). A second Netlify project, `comforting-centaur-ee1192`, also
-builds this repo behind a password; one of the two can probably be retired. When the
-domain changes, update it in:
+The site assumes `https://thestablecompany.thescltd.workers.dev`. An older
+Netlify project, `comforting-centaur-ee1192`, also built this repo behind a password
+and can probably be retired. When the domain changes, update it in:
 
 - `client/src/data/site.ts` → `url`
 - `client/index.html` → canonical, `og:url`, `og:image`, `twitter:image`
@@ -114,7 +113,7 @@ cd client && npm run brand-images
 ## 8. Housekeeping
 
 - `client/src/components/Hero/HeroBackground.tsx` and `heroCategories.ts` are
-  untracked files left over from the old Pitches hero (with
+  untracked files left over from the previous hero (with
   `client/public/Appdev.webp`, `Branddesign.webp`, `Webdev 2.webp`). Nothing
   imports them; delete them once they're no longer needed.
 - `FETCH_HEAD` in the repository root is a stray empty file and can be deleted.
