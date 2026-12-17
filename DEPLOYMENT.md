@@ -63,8 +63,8 @@ Server environment variables (names from `server/src`):
 
 ## 4. Domain
 
-The site currently assumes `https://pitchescreative.netlify.app` (the `pitchescreative`
-Netlify project). A second Netlify project, `comforting-centaur-ee1192`, also
+The site assumes `https://thestablecompanylimited.netlify.app`. The Netlify project
+must be renamed to `thestablecompanylimited` for that address to work. A second Netlify project, `comforting-centaur-ee1192`, also
 builds this repo behind a password; one of the two can probably be retired. When the
 domain changes, update it in:
 
@@ -114,7 +114,7 @@ cd client && npm run brand-images
 ## 8. Housekeeping
 
 - `client/src/components/Hero/HeroBackground.tsx` and `heroCategories.ts` are
-  untracked files left over from the old Pitches hero (with
+  untracked files left over from the previous hero (with
   `client/public/Appdev.webp`, `Branddesign.webp`, `Webdev 2.webp`). Nothing
   imports them; delete them once they're no longer needed.
 - `FETCH_HEAD` in the repository root is a stray empty file and can be deleted.

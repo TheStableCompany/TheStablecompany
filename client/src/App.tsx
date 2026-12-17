@@ -67,7 +67,7 @@ function App() {
             <Route path="/insights/:slug" element={<InsightDetail />} />
             <Route path="/contact" element={<Contact />} />
 
-            {/* Legacy Pitches Creative URLs */}
+            {/* Legacy URLs from the previous site */}
             <Route path="/technology" element={<Navigate to="/services" replace />} />
             <Route path="/branding" element={<Navigate to="/work" replace />} />
             <Route path="/projects/*" element={<Navigate to="/work" replace />} />
