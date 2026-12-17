@@ -63,7 +63,7 @@ Server environment variables (names from `server/src`):
 
 ## 4. Domain
 
-The site assumes `https://thestablecompany.thescltd.workers.dev`. An older
+The site assumes `https://thestablecompany.ng`. An older
 Netlify project, `comforting-centaur-ee1192`, also built this repo behind a password
 and can probably be retired. When the domain changes, update it in:
 
