@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers. Keep in step with netlify.toml and vercel.json.
+# Cloudflare response headers. Keep in step with netlify.toml and vercel.json.
 
 # Hashed build assets never change, so they can be cached for a year.
 /assets/*

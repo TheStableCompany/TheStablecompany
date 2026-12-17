@@ -24,7 +24,7 @@ export const site: SiteConfig = {
   description:
     "The Stable Company is a creative and technology company combining design, media and software engineering to build brands, digital experiences and solutions that move business forward.",
   /** Production origin, used for canonical URLs and Open Graph. */
-  url: "https://thestablecompanylimited.netlify.app",
+  url: "https://thestablecompany.thescltd.workers.dev",
   contact: {
     // TODO(content): add verified details. Empty strings are not rendered.
     email: "",
