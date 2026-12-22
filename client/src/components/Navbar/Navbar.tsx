@@ -40,12 +40,20 @@ function Navbar() {
         Skip to content
       </a>
 
+      {/* Mobile/tablet: full-width bar that fills in on scroll.
+          Desktop (lg+): floating white pill off the top edge, centred, with a soft shadow. */}
       <header
-        className={`fixed inset-x-0 top-0 z-[100] border-b transition-[background-color,border-color] duration-500 ease-out-expo ${
+        className={`fixed inset-x-0 top-0 z-[100] border-b transition-[background-color,border-color] duration-500 ease-out-expo lg:pointer-events-none lg:top-5 lg:border-none lg:bg-transparent lg:px-5 lg:backdrop-blur-none ${
           isScrolled || isOpen ? "border-line bg-ivory/90 backdrop-blur-md" : "border-transparent bg-transparent"
         }`}
       >
-        <div className="container-page flex h-[72px] items-center justify-between lg:h-[84px]">
+        <div
+          className={`container-page flex h-[72px] items-center justify-between lg:pointer-events-auto lg:h-16 lg:max-w-[1040px] lg:rounded-full lg:border lg:border-black/[0.04] lg:bg-white/95 lg:pl-6 lg:pr-2 lg:backdrop-blur-md lg:transition-shadow lg:duration-500 ${
+            isScrolled
+              ? "lg:shadow-[0_12px_40px_-12px_rgba(23,23,23,0.22)]"
+              : "lg:shadow-[0_8px_30px_-14px_rgba(23,23,23,0.16)]"
+          }`}
+        >
           <Link to="/" aria-label="The Stable Company — home" onClick={close} className="text-ink">
             <Wordmark />
           </Link>
@@ -58,8 +66,8 @@ function Navbar() {
                     to={item.to}
                     end={item.to === "/"}
                     className={({ isActive }) =>
-                      `relative block px-3.5 py-2 text-[14px] transition-colors duration-300 ${
-                        isActive ? "text-ink" : "text-stone hover:text-ink"
+                      `relative block px-3.5 py-2 text-[14px] font-medium transition-colors duration-300 ${
+                        isActive ? "text-ink" : "text-ink/65 hover:text-ink"
                       }`
                     }
                   >
@@ -83,7 +91,7 @@ function Navbar() {
           </nav>
 
           <div className="hidden lg:block">
-            <ButtonLink to={primaryCta.to} className="!h-11 !px-5 !text-[14px]">
+            <ButtonLink to={primaryCta.to} arrow="none" className="!h-12 !px-6 !text-[14px]">
               {primaryCta.label}
             </ButtonLink>
           </div>
